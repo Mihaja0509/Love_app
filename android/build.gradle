@@ -1,0 +1,32 @@
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Met à jour la version d'Android Gradle Plugin (AGP) à 8.2.1 ou supérieur
+        classpath 'com.android.tools.build:gradle:8.13.0'  // Vérifie si cette version est compatible avec ta configuration
+    }
+}
+
+
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
